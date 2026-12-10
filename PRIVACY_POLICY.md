@@ -15,8 +15,9 @@ information.
   photo access.
 - No advertising, analytics, crash-reporting or tracking software.
 - No advertising identifier.
-- No internet access: the app does not request the Android INTERNET
-  permission, so it cannot connect to any server.
+- No App Tracking Transparency prompt, because nothing is tracked.
+- No internet access: the game never connects to any server. Every level,
+  sound and the daily puzzle are built into the app or made on your device.
 
 ## What is stored on your device
 
@@ -28,9 +29,9 @@ The app saves only what it needs to remember your game:
 - the level you are currently playing (so "Continue" can resume it)
 - settings: sound, music, haptics and theme
 
-This data stays in the app's private storage on your device. It is not
-synchronised or backed up to the cloud: Android backup is turned off for
-this app.
+This data stays in the app's private storage on your device (iOS
+UserDefaults). The app does not send it anywhere. Like all app data, it may
+be included in your own device backups, which you control.
 
 ## Deleting your data
 

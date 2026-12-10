@@ -52,7 +52,22 @@ levels. Each level was checked for:
 
 Conclusion: the privacy statement shown in the app is accurate for this build.
 
-## 5. Release build
+## 5. iOS build
+
+| Check | Result |
+|---|---|
+| `flutter build ios --release --no-codesign` | **Built** `Runner.app` (18.3 MB) with Xcode 27.0 |
+| Bundle contents | `PrivacyInfo.xcprivacy`, 9 sounds in `assets/sounds/*.caf`, frameworks: App, Flutter, shared_preferences_foundation only |
+| `Info.plist` | Display name "Arrow Escape", iOS 15.0+, iPhone + iPad, portrait only, `UIRequiresFullScreen`, `ITSAppUsesNonExemptEncryption = false` |
+| Privacy manifest | No tracking, no collected data, UserDefaults reason `CA92.1` |
+| App icons | 15 sizes plus 1024 marketing icon, square with no alpha channel |
+| iPad layout | UI zoom of up to 1.5× on tablets (checked in the 2064 × 2752 renders) |
+
+Not yet checked: running on a simulator or a real iPhone/iPad (the
+simulator was busy), and listening to the iOS audio bridge. Signing and
+upload need the developer's own Apple team.
+
+## 6. Android build (earlier, not used for the App Store)
 
 | Artifact | Size | SHA-256 |
 |---|---|---|
@@ -63,7 +78,7 @@ Signed with the local upload key (`apksigner verify` OK; certificate
 `CN=Arrow Escape Puzzle, O=Your Studio, C=US`). R8 minification and
 resource shrinking are on.
 
-## 6. Known limitations
+## 7. Known limitations
 
 - Device coverage is one phone so far. Audio playback (the
   Kotlin SoundPool/MediaPlayer bridge), haptics, splash and icons still need a
@@ -71,5 +86,5 @@ resource shrinking are on.
 - Undo history is not saved when you leave a level. Continue restores the
   board, lives and moves, but not undo.
 - `com.yourstudio.arrowpuzzle` is a placeholder studio ID. Change it before
-  publishing, because the ID cannot change after the first Play upload.
+  publishing, because the ID cannot change after the first store upload.
 - Tested on a Samsung Galaxy S10 (Android 12): it installs, launches and gameplay works. Sound and haptics still need a confirmation by ear and by feel.

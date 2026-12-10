@@ -51,15 +51,41 @@ class _ArrowEscapeAppState extends State<ArrowEscapeApp> {
           builder: (context, child) {
             // Respect the user's font size but cap it so layouts never break.
             final mq = MediaQuery.of(context);
+            final data = mq.copyWith(
+              textScaler: mq.textScaler.clamp(minScaleFactor: 0.85, maxScaleFactor: 1.25),
+            );
+            // Tablets: lay the phone-first UI out at a smaller logical size and
+            // scale it up, so iPads get big, readable boards and buttons
+            // instead of a small column in the middle of the screen.
+            final zoom = tabletZoom(mq.size);
+            if (zoom == 1) return MediaQuery(data: data, child: child!);
+            final size = mq.size / zoom;
             return MediaQuery(
-              data: mq.copyWith(
-                textScaler: mq.textScaler.clamp(minScaleFactor: 0.85, maxScaleFactor: 1.25),
+              data: data.copyWith(
+                size: size,
+                padding: mq.padding / zoom,
+                viewPadding: mq.viewPadding / zoom,
+                viewInsets: mq.viewInsets / zoom,
+                devicePixelRatio: mq.devicePixelRatio * zoom,
               ),
-              child: child!,
+              child: SizedBox.expand(
+                child: FittedBox(
+                  fit: BoxFit.fill,
+                  alignment: Alignment.topLeft,
+                  child: SizedBox.fromSize(size: size, child: child),
+                ),
+              ),
             );
           },
         ),
       ),
     );
   }
+}
+
+/// UI zoom for large screens: 1 on phones, up to 1.5 on big tablets.
+double tabletZoom(Size size) {
+  final side = size.shortestSide;
+  if (side < 600) return 1;
+  return (side / 560).clamp(1.0, 1.5);
 }

@@ -1,19 +1,25 @@
-# Arrow Escape Puzzle
+# Arrow Escape: Tap Puzzle
 
-![Arrow Escape Puzzle](store/feature_graphic.png)
+![Arrow Escape](store/feature_image.png)
 
 <p align="center">
-  <img src="store/screenshots/1_home.png" width="19%" alt="Home screen" />
-  <img src="store/screenshots/2_gameplay.png" width="19%" alt="Gameplay with a hint" />
-  <img src="store/screenshots/3_levels.png" width="19%" alt="Level select" />
-  <img src="store/screenshots/5_level_complete.png" width="19%" alt="Level complete" />
-  <img src="store/screenshots/6_dark_mode.png" width="19%" alt="Dark mode" />
+  <img src="store/app_store/iphone_6.9/1_tap_slide_escape.png" width="13.5%" alt="Tap, slide, escape" />
+  <img src="store/app_store/iphone_6.9/2_1000_levels.png" width="13.5%" alt="1000 levels" />
+  <img src="store/app_store/iphone_6.9/3_smart_hints.png" width="13.5%" alt="Smart hints" />
+  <img src="store/app_store/iphone_6.9/4_daily_puzzle.png" width="13.5%" alt="Daily puzzle" />
+  <img src="store/app_store/iphone_6.9/5_three_stars.png" width="13.5%" alt="Three stars" />
+  <img src="store/app_store/iphone_6.9/6_dark_mode.png" width="13.5%" alt="Dark mode" />
+  <img src="store/app_store/iphone_6.9/7_offline_no_ads.png" width="13.5%" alt="Offline, no ads" />
 </p>
 
-**Download:** get the latest APK from the
-[Releases page](https://github.com/Sameer348/ARROW-ESCAPE-PUZZLE-GAME/releases/latest).
+<p align="center">
+  <img src="store/app_store/ipad_13/1_tap_slide_escape.png" width="24%" alt="iPad gameplay" />
+  <img src="store/app_store/ipad_13/2_1000_levels.png" width="24%" alt="iPad level select" />
+  <img src="store/app_store/ipad_13/5_three_stars.png" width="24%" alt="iPad level complete" />
+  <img src="store/app_store/ipad_13/6_dark_mode.png" width="24%" alt="iPad dark mode" />
+</p>
 
-An offline arrow-escape puzzle game for Android, built with Flutter.
+An offline arrow-escape puzzle game for **iPhone and iPad**, built with Flutter.
 
 Tap an arrow to slide it off the board. It only escapes if nothing is in its
 path. A blocked tap costs one of your three lives. Clear every arrow to win.
@@ -23,55 +29,47 @@ path. A blocked tap costs one of your three lives. Clear every arrow to win.
 - **Daily puzzle**: one puzzle per date, built on the device, with a streak.
 - **Hints, undo, restart, pause**, with 3 lives per level.
 - **Light, dark and system themes**, sound effects, music and haptics.
-- **Fully offline.** No ads, no tracking, no accounts and no INTERNET
-  permission in the release build.
+- **iPad ready**: the whole UI scales up on tablets for big, crisp boards.
+- **Fully offline.** No ads, no tracking, no accounts, no network calls.
 
-| Application ID | Version | Min / target SDK |
-|---|---|---|
-| `com.yourstudio.arrowpuzzle` | 1.0.0 (1) | Flutter default / 36 |
+| Bundle ID | Version | Minimum iOS | Devices |
+|---|---|---|---|
+| `com.yourstudio.arrowpuzzle` | 1.0.0 (1) | 15.0 | iPhone, iPad (portrait) |
 
-## Install the APK
+## App Store
 
-1. Download `ArrowEscapePuzzle-1.0.0.apk` from
-   [Releases](https://github.com/Sameer348/ARROW-ESCAPE-PUZZLE-GAME/releases/latest)
-   on the phone, or run `adb install ArrowEscapePuzzle-1.0.0.apk`.
-2. On the phone, allow "Install unknown apps" for your file manager when asked.
-3. Open the APK and tap **Install**.
+Everything for App Store Connect is in [store/APP_STORE_LISTING.md](store/APP_STORE_LISTING.md):
+name, subtitle, description, keywords, privacy answers, review notes, and the
+graphics.
 
-## Build
+| Asset | Size |
+|---|---|
+| [App icon](store/app_store_icon_1024.png) | 1024 × 1024 |
+| [iPhone 6.9" screenshots](store/app_store/iphone_6.9/) | 1320 × 2868 × 7 |
+| [iPad 13" screenshots](store/app_store/ipad_13/) | 2064 × 2752 × 7 |
+| [Feature image](store/feature_image.png) | 1920 × 1080 |
 
-Requirements: Flutter 3.47+ (Dart 3.13), Android SDK 36, and JDK 17 (Android
-Studio's bundled JBR works).
+<p align="center"><img src="store/icon_preview.png" width="128" alt="App icon" /></p>
+
+## Build for iOS
+
+Requirements: macOS with Xcode 16 or later, Flutter 3.47+ (Dart 3.13), and an
+Apple Developer account for signing.
 
 ```bash
-flutter clean
 flutter pub get
 flutter analyze
 flutter test
-flutter build apk --release
-flutter build appbundle --release
+flutter build ios --release
+flutter build ipa --release
 ```
 
-Outputs:
-- `build/app/outputs/flutter-apk/app-release.apk`
-- `build/app/outputs/bundle/release/app-release.aab`
+1. Open `ios/Runner.xcworkspace` in Xcode → **Runner** target →
+   *Signing & Capabilities*. Pick your team and set your own bundle ID.
+2. `flutter build ipa --release` creates `build/ios/ipa/*.ipa`.
+3. Upload it with **Transporter** or Xcode → *Window → Organizer*.
 
-### Release signing
-
-Release builds are signed with the key described in `android/key.properties`:
-
-```
-storePassword=...
-keyPassword=...
-keyAlias=upload
-storeFile=../keystore/upload-keystore.jks
-```
-
-`key.properties` and `android/keystore/` are git-ignored and must never be
-committed. **Back up the keystore and its password somewhere safe.** Google
-Play needs the same upload key for every update. If `key.properties` is
-missing, release builds fall back to the debug key so `flutter run --release`
-still works.
+To try it on a simulator: `open -a Simulator` then `flutter run`.
 
 ## Regenerating assets
 
@@ -80,9 +78,9 @@ All assets are made by scripts in `tool/`. Nothing is downloaded.
 | Command | Output |
 |---|---|
 | `dart run tool/generate_levels.dart` | `assets/levels/world_01..10.json`. Generates and validates all 1000 levels. The output is deterministic. |
-| `python3 tool/generate_sounds.py` | `android/app/src/main/res/raw/*.wav`. Synthesised sound effects and the music loop. |
-| `flutter test tool/render_icons_test.dart` | Launcher icons, splash images and `store/icon_512.png` |
-| `FLUTTER_ROOT=<flutter sdk> flutter test tool/screenshots_test.dart --update-goldens` | Preview screenshots in `tool/screens/` |
+| `python3 tool/generate_sounds.py` | Synthesised sound effects and music (WAV). Convert to CAF for iOS with `afconvert -f caff -d LEI16@22050 in.wav assets/sounds/out.caf`. |
+| `flutter test tool/render_icons_test.dart` | iOS app icons, launch image, `store/app_store_icon_1024.png` |
+| `FLUTTER_ROOT=<flutter sdk> flutter test tool/store_assets_test.dart --update-goldens` | App Store screenshots (iPhone + iPad) and the feature image |
 
 ## How the puzzle works
 
@@ -139,31 +137,31 @@ lib/
     input/                       arrow_input_handler (tap → arrow, forgiving near-misses)
   features/                      home, gameplay, levels, daily_puzzle, settings, completion
   services/                      storage (SharedPreferences), audio (platform channel), haptics
-android/app/src/main/
-  kotlin/.../MainActivity.kt     SoundPool + MediaPlayer audio channel
-  res/raw/                       generated sounds
+ios/Runner/
+  AudioBridge.swift              AVAudioPlayer audio channel (ambient session)
+  PrivacyInfo.xcprivacy          privacy manifest: no tracking, no data collected
+assets/sounds/                   generated sounds (CAF)
 assets/levels/                   1000 levels as JSON
 test/unit, test/widget, test/integration
 tool/                            generators and renderers
 ```
 
+The project also still contains an `android/` folder from the first build;
+it is not used for the iOS release.
+
 The engine, models and generators are plain Dart with no Flutter imports.
 The UI only calls the engine and plays animations.
-
-## Store listing
-
-The Play Store text, data-safety answers and graphics are in
-[store/STORE_LISTING.md](store/STORE_LISTING.md).
 
 ## Documents
 
 - [Privacy policy](PRIVACY_POLICY.md)
+- [App Store listing](store/APP_STORE_LISTING.md)
 - [QA report](QA_REPORT.md)
 
 ## About the developer
 
-Made by **Sameer** ([@Sameer348](https://github.com/Sameer348)), a mobile game
-and app developer who builds Flutter apps.
+Made by **Sameer** ([@Sameer348](https://github.com/Sameer348)), an indie
+mobile game and app developer who builds Flutter games for iPhone and iPad.
 
-Arrow Escape Puzzle is free, offline and ad-free. Bugs and ideas are welcome on
+Arrow Escape is free, offline and ad-free. Bugs and ideas are welcome on
 the [issue tracker](https://github.com/Sameer348/ARROW-ESCAPE-PUZZLE-GAME/issues).
