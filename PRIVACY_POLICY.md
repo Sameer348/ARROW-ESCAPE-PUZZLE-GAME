@@ -1,4 +1,4 @@
-# Privacy Policy: Arrow Escape Puzzle
+# Privacy Policy: Arrow Escape: Sunset Puzzle
 
 _Last updated: 10 December 2026_
 
