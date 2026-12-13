@@ -6,17 +6,18 @@ Copy these fields into App Store Connect. The character limits are Apple's.
 
 | Field | Value |
 |---|---|
-| Name (max 30) | **Arrow Escape: Tap Puzzle** |
+| Name (max 30) | **Arrow Escape: Sunset Puzzle** |
 | Subtitle (max 30) | **1000 Offline Brain Teasers** |
-| Bundle ID | `com.yourstudio.arrowpuzzle` (replace `yourstudio` with your own before the first upload) |
+| Bundle ID | `com.libaasmahal.arrowescape` (Libaas Mahal team `B365NP3ZV8`, Apple ID 6846705443) |
 | SKU | `arrowescape-ios-001` |
 | Primary category | Games → Puzzle |
 | Secondary category | Games → Board |
 | Age rating | 4+ (answer **None** to every question in the age-rating form) |
 | Price | Free |
+| Availability | 174 countries, **not China mainland** |
 | In-app purchases | None |
 | Devices | iPhone and iPad (iOS 15.0 or later), portrait |
-| Copyright | © 2026 Sameer |
+| Copyright | 2026 LIBAAS MAHAL TRADERS SMC-PRIVATE LIMITED |
 
 ## Promotional text (max 170)
 
@@ -75,7 +76,7 @@ First release: 1000 levels, a daily puzzle, hints, undo, dark mode and full offl
 
 | Field | URL |
 |---|---|
-| Privacy Policy URL | https://github.com/Sameer348/ARROW-ESCAPE-PUZZLE-GAME/blob/main/PRIVACY_POLICY.md |
+| Privacy Policy URL | https://sameer348.github.io/ARROW-ESCAPE-PUZZLE-GAME/privacy.html |
 | Support URL | https://github.com/Sameer348/ARROW-ESCAPE-PUZZLE-GAME/issues |
 | Marketing URL (optional) | https://github.com/Sameer348/ARROW-ESCAPE-PUZZLE-GAME |
 

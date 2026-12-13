@@ -1,4 +1,4 @@
-# Arrow Escape: Tap Puzzle
+# Arrow Escape: Sunset Puzzle
 
 ![Arrow Escape](store/feature_image.png)
 
@@ -34,7 +34,7 @@ path. A blocked tap costs one of your three lives. Clear every arrow to win.
 
 | Bundle ID | Version | Minimum iOS | Devices |
 |---|---|---|---|
-| `com.yourstudio.arrowpuzzle` | 1.0.0 (1) | 15.0 | iPhone, iPad (portrait) |
+| `com.libaasmahal.arrowescape` | 1.0.0 (1) | 15.0 | iPhone, iPad (portrait) |
 
 ## App Store
 
