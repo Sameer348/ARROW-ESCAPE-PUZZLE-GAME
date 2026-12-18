@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/constants/legal_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common_widgets.dart';
+import 'legal_widgets.dart';
 
 class PrivacyScreen extends StatelessWidget {
   const PrivacyScreen({super.key});
@@ -31,9 +33,10 @@ class PrivacyScreen extends StatelessWidget {
       body: GradientBackground(
         child: SafeArea(
           child: Column(children: [
-            const ScreenHeader(title: 'Privacy'),
+            const ScreenHeader(title: 'Privacy Policy'),
             Expanded(
               child: ListView(
+                key: const ValueKey('privacy-list'),
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: [
                   Container(
@@ -65,6 +68,11 @@ class PrivacyScreen extends StatelessWidget {
                       'Only game progress (unlocked levels, stars, best scores, hints, daily streak) and your settings. '
                       'This data never leaves your device. You can erase it in Settings → Reset game progress, '
                       'or by uninstalling the app.'),
+                  const SizedBox(height: 8),
+                  Text('Full privacy policy',
+                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 4),
+                  const LegalSections(sections: LegalText.privacy),
                 ],
               ),
             ),

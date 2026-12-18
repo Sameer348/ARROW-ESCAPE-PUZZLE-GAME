@@ -1,5 +1,6 @@
 import 'package:arrowpuzzle/app/app_controller.dart';
 import 'package:arrowpuzzle/core/constants/app_constants.dart';
+import 'package:arrowpuzzle/core/constants/legal_text.dart';
 import 'package:arrowpuzzle/features/completion/completion_dialog.dart';
 import 'package:arrowpuzzle/features/gameplay/game_dialogs.dart';
 import 'package:arrowpuzzle/core/theme/app_theme.dart';
@@ -140,6 +141,34 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('setting-privacy')));
       await tester.pumpAndSettle();
       expect(find.text(AppConstants.privacyStatement), findsOneWidget);
+    });
+
+    testWidgets('full privacy policy and terms of service are in the app', (tester) async {
+      usePhone(tester);
+      final app = await makeApp();
+      await pumpApp(tester, app);
+      await tester.tap(find.byKey(const ValueKey('home-settings')));
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(find.byKey(const ValueKey('setting-privacy')), 200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.byKey(const ValueKey('setting-privacy')));
+      await tester.pumpAndSettle();
+      final contact = find.textContaining(LegalText.contactEmail);
+      await tester.scrollUntilVisible(contact, 300, scrollable: find.byType(Scrollable).first);
+      expect(contact, findsOneWidget);
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(find.byKey(const ValueKey('setting-terms')), 200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.byKey(const ValueKey('setting-terms')));
+      await tester.pumpAndSettle();
+      expect(find.text('Terms of Service'), findsOneWidget);
+      expect(find.text('1. Acceptance of terms'), findsOneWidget);
+      final termsContact = find.textContaining(LegalText.contactEmail);
+      await tester.scrollUntilVisible(termsContact, 300, scrollable: find.byType(Scrollable).first);
+      expect(termsContact, findsOneWidget);
     });
 
     testWidgets('reset progress asks for confirmation', (tester) async {

@@ -94,6 +94,12 @@ Paste the Google Drive link of `Arrow_Escape_Privacy_Policy.pdf`.
 In Drive set sharing to **"Anyone with the link → Viewer"**, otherwise Google cannot open it.
 (A ready web version also exists: https://sameer348.github.io/ARROW-ESCAPE-PUZZLE-GAME/privacy.html)
 
+### Terms of Service (optional)
+Google does not require it, but it is ready: upload `Arrow_Escape_Terms_of_Service.pdf` to Drive if you want a link.
+
+### Inside the app
+Settings → About has **Privacy Policy** (full policy + contact email) and **Terms of Service**, so both are visible in the game itself.
+
 ### Ads
 **No, my app does not contain ads.**
 

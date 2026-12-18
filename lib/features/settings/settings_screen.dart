@@ -130,9 +130,16 @@ class SettingsScreen extends StatelessWidget {
                     ListTile(
                       key: const ValueKey('setting-privacy'),
                       leading: const Icon(Icons.privacy_tip_rounded),
-                      title: const Text('Privacy', style: TextStyle(fontWeight: FontWeight.w700)),
+                      title: const Text('Privacy Policy', style: TextStyle(fontWeight: FontWeight.w700)),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => Navigator.of(context).pushNamed(Routes.privacy),
+                    ),
+                    ListTile(
+                      key: const ValueKey('setting-terms'),
+                      leading: const Icon(Icons.description_rounded),
+                      title: const Text('Terms of Service', style: TextStyle(fontWeight: FontWeight.w700)),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => Navigator.of(context).pushNamed(Routes.terms),
                     ),
                     const ListTile(
                       leading: Icon(Icons.info_rounded),

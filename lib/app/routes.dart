@@ -6,6 +6,7 @@ import '../features/home/home_screen.dart';
 import '../features/levels/level_select_screen.dart';
 import '../features/settings/privacy_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/settings/terms_screen.dart';
 
 class Routes {
   const Routes._();
@@ -16,6 +17,7 @@ class Routes {
   static const String daily = '/daily';
   static const String settings = '/settings';
   static const String privacy = '/privacy';
+  static const String terms = '/terms';
 
   static Route<dynamic> onGenerateRoute(RouteSettings s) {
     switch (s.name) {
@@ -31,6 +33,8 @@ class Routes {
         return _slide(s, const SettingsScreen());
       case privacy:
         return _slide(s, const PrivacyScreen());
+      case terms:
+        return _slide(s, const TermsScreen());
     }
     return _fade(s, const HomeScreen());
   }
