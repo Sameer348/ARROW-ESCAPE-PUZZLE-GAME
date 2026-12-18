@@ -5,6 +5,8 @@
 //   store/app_store/iphone_6.9/*.png   1320 x 2868 (iPhone 6.9")
 //   store/app_store/ipad_13/*.png      2064 x 2752 (iPad 13")
 //   store/feature_image.png            1920 x 1080 promo banner
+//   store/google_play/screenshots/*    Play phone 1080 x 1920, 7" tablet 1200 x 1920, 10" tablet 1600 x 2560
+//   store/google_play/feature_graphic_1024x500.png
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -39,8 +41,17 @@ Future<void> loadFonts() async {
 // ------------------------------------------------------------------ devices
 
 class Device {
-  const Device(this.folder, this.canvas, this.ratio, this.screen, this.safeTop, this.safeBottom,
-      {required this.tablet});
+  const Device(
+    this.folder,
+    this.canvas,
+    this.ratio,
+    this.screen,
+    this.safeTop,
+    this.safeBottom, {
+    required this.tablet,
+    this.android = false,
+    this.out = 'app_store',
+  });
   final String folder;
   final Size canvas; // logical canvas
   final double ratio; // pixel ratio of the output image
@@ -48,10 +59,45 @@ class Device {
   final double safeTop;
   final double safeBottom;
   final bool tablet;
+  final bool android;
+  final String out; // folder under store/
 }
 
 const iphone = Device('iphone_6.9', Size(440, 956), 3, Size(402, 874), 54, 34, tablet: false);
 const ipad = Device('ipad_13', Size(1032, 1376), 2, Size(834, 1194), 24, 20, tablet: true);
+const playPhone = Device(
+  'phone',
+  Size(360, 640),
+  3,
+  Size(393, 852),
+  36,
+  24,
+  tablet: false,
+  android: true,
+  out: 'google_play/screenshots',
+);
+const playTablet7 = Device(
+  'tablet_7in',
+  Size(600, 960),
+  2,
+  Size(600, 960),
+  28,
+  20,
+  tablet: true,
+  android: true,
+  out: 'google_play/screenshots',
+);
+const playTablet10 = Device(
+  'tablet_10in',
+  Size(800, 1280),
+  2,
+  Size(800, 1280),
+  28,
+  20,
+  tablet: true,
+  android: true,
+  out: 'google_play/screenshots',
+);
 
 const sunset = [Color(0xFFFFB347), Color(0xFFFF6A5C), Color(0xFFE23E7A)];
 const violet = [Color(0xFF7B6CFF), Color(0xFF5038E0), Color(0xFF2E1F9A)];
@@ -84,7 +130,7 @@ class MarketingFrame extends StatelessWidget {
     final d = device;
     final titleSize = d.tablet ? 58.0 : 36.0;
     final bezel = d.tablet ? 18.0 : 12.0;
-    final radius = d.tablet ? 42.0 : 54.0;
+    final radius = d.android ? (d.tablet ? 28.0 : 34.0) : (d.tablet ? 42.0 : 54.0);
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Container(
@@ -93,72 +139,82 @@ class MarketingFrame extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
         ),
-        child: Stack(children: [
-          const Positioned.fill(child: CustomPaint(painter: _Sparkles())),
-          Column(children: [
-            SizedBox(height: d.tablet ? 70 : 64),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: d.tablet ? 80 : 28),
-              child: Text(title,
+        child: Stack(
+          children: [
+            const Positioned.fill(child: CustomPaint(painter: _Sparkles())),
+            Column(
+              children: [
+                SizedBox(height: d.tablet ? 70 : 64),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: d.tablet ? 80 : 28),
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: titleSize,
+                      height: 1.05,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      shadows: const [Shadow(color: Color(0x40000000), blurRadius: 12, offset: Offset(0, 4))],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  subtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Roboto',
-                    fontSize: titleSize,
-                    height: 1.05,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
-                    shadows: const [Shadow(color: Color(0x40000000), blurRadius: 12, offset: Offset(0, 4))],
-                  )),
-            ),
-            const SizedBox(height: 10),
-            Text(subtitle,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Roboto',
-                  fontSize: d.tablet ? 26 : 17,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white.withValues(alpha: 0.9),
-                )),
-            SizedBox(height: d.tablet ? 44 : 30),
-            Expanded(
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: FittedBox(
-                  fit: BoxFit.contain,
-                  alignment: Alignment.topCenter,
-                  child: Container(
-                    padding: EdgeInsets.all(bezel),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF111218),
-                      borderRadius: BorderRadius.circular(radius + bezel),
-                      boxShadow: const [
-                        BoxShadow(color: Color(0x55000000), blurRadius: 40, offset: Offset(0, 20)),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(radius),
-                      child: SizedBox.fromSize(
-                        size: d.screen,
-                        child: Stack(children: [
-                          Positioned.fill(child: MediaQuery(
-                            data: MediaQueryData(
-                              size: d.screen,
-                              devicePixelRatio: d.ratio,
-                              padding: EdgeInsets.only(top: d.safeTop, bottom: d.safeBottom),
-                              viewPadding: EdgeInsets.only(top: d.safeTop, bottom: d.safeBottom),
+                    fontSize: d.tablet ? 26 : 17,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white.withValues(alpha: 0.9),
+                  ),
+                ),
+                SizedBox(height: d.tablet ? 44 : 30),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: FittedBox(
+                      fit: BoxFit.contain,
+                      alignment: Alignment.topCenter,
+                      child: Container(
+                        padding: EdgeInsets.all(bezel),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF111218),
+                          borderRadius: BorderRadius.circular(radius + bezel),
+                          boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 40, offset: Offset(0, 20))],
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(radius),
+                          child: SizedBox.fromSize(
+                            size: d.screen,
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: MediaQuery(
+                                    data: MediaQueryData(
+                                      size: d.screen,
+                                      devicePixelRatio: d.ratio,
+                                      padding: EdgeInsets.only(top: d.safeTop, bottom: d.safeBottom),
+                                      viewPadding: EdgeInsets.only(top: d.safeTop, bottom: d.safeBottom),
+                                    ),
+                                    child: ArrowEscapeApp(controller: app),
+                                  ),
+                                ),
+                                _StatusBar(device: d, dark: darkStatusBar),
+                              ],
                             ),
-                            child: ArrowEscapeApp(controller: app),
-                          )),
-                          _StatusBar(device: d, dark: darkStatusBar),
-                        ]),
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
-          ]),
-        ]),
+          ],
+        ),
       ),
     );
   }
@@ -180,22 +236,30 @@ class _StatusBar extends StatelessWidget {
       height: device.safeTop,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: device.tablet ? 28 : 38),
-        child: Row(children: [
-          Text('9:41', style: style),
-          const Spacer(),
-          if (!device.tablet)
-            Container(
-              width: 120,
-              height: 34,
-              decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(20)),
-            ),
-          const Spacer(),
-          Icon(Icons.signal_cellular_alt_rounded, size: 18, color: c),
-          const SizedBox(width: 4),
-          Icon(Icons.wifi_rounded, size: 18, color: c),
-          const SizedBox(width: 4),
-          Icon(Icons.battery_full_rounded, size: 20, color: c),
-        ]),
+        child: Row(
+          children: [
+            Text(device.android ? '12:30' : '9:41', style: style),
+            const Spacer(),
+            if (device.android && !device.tablet)
+              Container(
+                width: 14,
+                height: 14,
+                decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+              )
+            else if (!device.tablet)
+              Container(
+                width: 120,
+                height: 34,
+                decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(20)),
+              ),
+            const Spacer(),
+            Icon(Icons.signal_cellular_alt_rounded, size: 18, color: c),
+            const SizedBox(width: 4),
+            Icon(Icons.wifi_rounded, size: 18, color: c),
+            const SizedBox(width: 4),
+            Icon(Icons.battery_full_rounded, size: 20, color: c),
+          ],
+        ),
       ),
     );
   }
@@ -248,8 +312,10 @@ void useCanvas(WidgetTester tester, Size pixels) {
   addTearDown(tester.view.reset);
 }
 
-Widget scaled(Size pixels, Widget child) =>
-    SizedBox.fromSize(size: pixels, child: FittedBox(fit: BoxFit.fill, child: child));
+Widget scaled(Size pixels, Widget child) => SizedBox.fromSize(
+  size: pixels,
+  child: FittedBox(fit: BoxFit.fill, child: child),
+);
 
 Future<void> openLevel(WidgetTester tester, int id) async {
   tester.state<NavigatorState>(find.byType(Navigator)).pushNamed(Routes.game, arguments: GameArgs.campaign(id));
@@ -264,8 +330,7 @@ Future<void> openRoute(WidgetTester tester, String route) async {
 typedef Scene = Future<void> Function(WidgetTester tester, AppController app);
 
 class Shot {
-  const Shot(this.file, this.title, this.subtitle, this.colors, this.scene,
-      {this.theme = ThemeMode.light});
+  const Shot(this.file, this.title, this.subtitle, this.colors, this.scene, {this.theme = ThemeMode.light});
   final String file;
   final String title;
   final String subtitle;
@@ -275,8 +340,7 @@ class Shot {
 }
 
 final shots = <Shot>[
-  Shot('1_tap_slide_escape', 'Tap. Slide.\nEscape!', 'Clear every arrow from the board', sunset,
-      (tester, app) async {
+  Shot('1_tap_slide_escape', 'Tap. Slide.\nEscape!', 'Clear every arrow from the board', sunset, (tester, app) async {
     await openLevel(tester, 341);
     final level = readLevel(341);
     for (var i = 0; i < 4; i++) {
@@ -292,8 +356,7 @@ final shots = <Shot>[
   Shot('2_1000_levels', '1000 Levels', '10 worlds from Beginner to Ultimate', violet, (tester, app) async {
     await openRoute(tester, Routes.levels);
   }),
-  Shot('3_smart_hints', 'Stuck? Get a\nSmart Hint', 'Hints show a safe move. You decide.', lagoon,
-      (tester, app) async {
+  Shot('3_smart_hints', 'Stuck? Get a\nSmart Hint', 'Hints show a safe move. You decide.', lagoon, (tester, app) async {
     await openLevel(tester, 512);
     final level = readLevel(512);
     for (var i = 0; i < 3; i++) {
@@ -317,34 +380,46 @@ final shots = <Shot>[
       await tapArrow(tester, level, level.solution[i]);
     }
   }, theme: ThemeMode.dark),
-  Shot('7_offline_no_ads', '100% Offline\nNo Ads', 'No account. No tracking. Just puzzles.', lagoon,
-      (tester, app) async {}),
+  Shot(
+    '7_offline_no_ads',
+    '100% Offline\nNo Ads',
+    'No account. No tracking. Just puzzles.',
+    lagoon,
+    (tester, app) async {},
+  ),
 ];
 
 void main() {
   setUpAll(loadFonts);
 
-  for (final device in [iphone, ipad]) {
+  for (final device in [iphone, ipad, playPhone, playTablet7, playTablet10]) {
     for (final s in shots) {
       testWidgets('${device.folder} ${s.file}', (tester) async {
         final px = device.canvas * device.ratio;
         useCanvas(tester, px);
         final app = await seededApp(theme: s.theme);
-        await tester.pumpWidget(RepaintBoundary(
-          key: const ValueKey('frame'),
-          child: scaled(px, MarketingFrame(
-            device: device,
-            title: s.title,
-            subtitle: s.subtitle,
-            colors: s.colors,
-            app: app,
-            darkStatusBar: s.theme != ThemeMode.dark,
-          )),
-        ));
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: const ValueKey('frame'),
+            child: scaled(
+              px,
+              MarketingFrame(
+                device: device,
+                title: s.title,
+                subtitle: s.subtitle,
+                colors: s.colors,
+                app: app,
+                darkStatusBar: s.theme != ThemeMode.dark,
+              ),
+            ),
+          ),
+        );
         await tester.pumpAndSettle();
         await s.scene(tester, app);
-        await expectLater(find.byKey(const ValueKey('frame')),
-            matchesGoldenFile('../store/app_store/${device.folder}/${s.file}.png'));
+        await expectLater(
+          find.byKey(const ValueKey('frame')),
+          matchesGoldenFile('../store/${device.out}/${device.folder}/${s.file}.png'),
+        );
       });
     }
   }
@@ -354,10 +429,44 @@ void main() {
     useCanvas(tester, px);
     final app = await seededApp();
     await tester.pumpWidget(
-        RepaintBoundary(key: const ValueKey('feature'), child: scaled(px, FeatureImage(app: app))));
+      RepaintBoundary(
+        key: const ValueKey('feature'),
+        child: scaled(px, FeatureImage(app: app)),
+      ),
+    );
     await tester.pumpAndSettle();
     await openLevel(tester, 341);
     await expectLater(find.byKey(const ValueKey('feature')), matchesGoldenFile('../store/feature_image.png'));
+  });
+
+  testWidgets('play feature graphic', (tester) async {
+    const px = Size(1024, 500);
+    useCanvas(tester, px);
+    final app = await seededApp();
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('feature'),
+        child: scaled(
+          px,
+          FeatureImage(
+            app: app,
+            width: 1024,
+            height: 500,
+            phoneScale: 0.5,
+            phoneTop: 26,
+            logo: 92,
+            title: 68,
+            tagline: 26,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openLevel(tester, 341);
+    await expectLater(
+      find.byKey(const ValueKey('feature')),
+      matchesGoldenFile('../store/google_play/feature_graphic_1024x500.png'),
+    );
   });
 }
 
@@ -366,34 +475,54 @@ void main() {
 /// 1920x1080 promo banner: logo and headline on the left, a tilted phone
 /// with live gameplay on the right, arrows bursting out of the screen.
 class FeatureImage extends StatelessWidget {
-  const FeatureImage({super.key, required this.app});
+  const FeatureImage({
+    super.key,
+    required this.app,
+    this.width = 960,
+    this.height = 540,
+    this.phoneScale = 0.55,
+    this.phoneTop = 34,
+    this.logo = 116,
+    this.title = 72,
+    this.tagline = 28,
+  });
   final AppController app;
+  final double width, height, phoneScale, phoneTop, logo, title, tagline;
 
   @override
   Widget build(BuildContext context) {
     const screen = Size(390, 844);
     Widget badge(IconData icon, String text) => Container(
-          margin: const EdgeInsets.only(right: 12),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.18),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+      margin: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: Colors.white, size: 22),
+          const SizedBox(width: 8),
+          Text(
+            text,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+            ),
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, color: Colors.white, size: 22),
-            const SizedBox(width: 8),
-            Text(text,
-                style: const TextStyle(
-                    fontFamily: 'Roboto', color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
-          ]),
-        );
+        ],
+      ),
+    );
 
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Container(
-        width: 960,
-        height: 540,
+        width: width,
+        height: height,
         decoration: const BoxDecoration(
           gradient: RadialGradient(
             center: Alignment(-0.6, -0.5),
@@ -402,37 +531,40 @@ class FeatureImage extends StatelessWidget {
             stops: [0.0, 0.35, 0.7, 1.0],
           ),
         ),
-        child: Stack(clipBehavior: Clip.hardEdge, children: [
-          const Positioned.fill(child: CustomPaint(painter: _Rays())),
-          // Arrows bursting out of the phone.
-          const Positioned.fill(child: CustomPaint(painter: _BurstArrows())),
-          Positioned(
-            right: 78,
-            top: 34,
-            child: Transform.rotate(
-              angle: 0.12,
-              child: Container(
-                padding: const EdgeInsets.all(9),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF111218),
-                  borderRadius: BorderRadius.circular(46),
-                  boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 40, offset: Offset(10, 24))],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(38),
-                  child: SizedBox(
-                    width: screen.width * 0.55,
-                    height: screen.height * 0.55,
-                    child: FittedBox(
-                      child: SizedBox.fromSize(
-                        size: screen,
-                        child: MediaQuery(
-                          data: const MediaQueryData(
-                            size: screen,
-                            devicePixelRatio: 3,
-                            padding: EdgeInsets.only(top: 44, bottom: 30),
+        child: Stack(
+          clipBehavior: Clip.hardEdge,
+          children: [
+            const Positioned.fill(child: CustomPaint(painter: _Rays())),
+            // Arrows bursting out of the phone.
+            const Positioned.fill(child: CustomPaint(painter: _BurstArrows())),
+            Positioned(
+              right: 78,
+              top: phoneTop,
+              child: Transform.rotate(
+                angle: 0.12,
+                child: Container(
+                  padding: const EdgeInsets.all(9),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF111218),
+                    borderRadius: BorderRadius.circular(46),
+                    boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 40, offset: Offset(10, 24))],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(38),
+                    child: SizedBox(
+                      width: screen.width * phoneScale,
+                      height: screen.height * phoneScale,
+                      child: FittedBox(
+                        child: SizedBox.fromSize(
+                          size: screen,
+                          child: MediaQuery(
+                            data: const MediaQueryData(
+                              size: screen,
+                              devicePixelRatio: 3,
+                              padding: EdgeInsets.only(top: 44, bottom: 30),
+                            ),
+                            child: ArrowEscapeApp(controller: app),
                           ),
-                          child: ArrowEscapeApp(controller: app),
                         ),
                       ),
                     ),
@@ -440,45 +572,52 @@ class FeatureImage extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-          Positioned(
-            left: 64,
-            top: 0,
-            bottom: 0,
-            width: 520,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const GameLogo(size: 116),
-                const SizedBox(height: 26),
-                const Text('Arrow Escape',
+            Positioned(
+              left: 64,
+              top: 0,
+              bottom: 0,
+              width: 520,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GameLogo(size: logo),
+                  SizedBox(height: logo * 0.22),
+                  Text(
+                    'Arrow Escape',
                     style: TextStyle(
                       fontFamily: 'Roboto',
                       color: Colors.white,
-                      fontSize: 72,
+                      fontSize: title,
                       height: 1,
                       fontWeight: FontWeight.w900,
-                      shadows: [Shadow(color: Color(0x55000000), blurRadius: 16, offset: Offset(0, 6))],
-                    )),
-                const SizedBox(height: 6),
-                Text('Can you set every arrow free?',
+                      shadows: const [Shadow(color: Color(0x55000000), blurRadius: 16, offset: Offset(0, 6))],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Can you set every arrow free?',
                     style: TextStyle(
                       fontFamily: 'Roboto',
                       color: Colors.white.withValues(alpha: 0.95),
-                      fontSize: 28,
+                      fontSize: tagline,
                       fontWeight: FontWeight.w700,
-                    )),
-                const SizedBox(height: 28),
-                Wrap(runSpacing: 12, children: [
-                  badge(Icons.grid_view_rounded, '1000 Levels'),
-                  badge(Icons.today_rounded, 'Daily Puzzle'),
-                  badge(Icons.wifi_off_rounded, 'Offline · No Ads'),
-                ]),
-              ],
+                    ),
+                  ),
+                  SizedBox(height: tagline),
+                  Wrap(
+                    runSpacing: 12,
+                    children: [
+                      badge(Icons.grid_view_rounded, '1000 Levels'),
+                      badge(Icons.today_rounded, 'Daily Puzzle'),
+                      badge(Icons.wifi_off_rounded, 'Offline · No Ads'),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ]),
+          ],
+        ),
       ),
     );
   }

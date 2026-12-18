@@ -51,6 +51,17 @@ graphics.
 
 <p align="center"><img src="store/icon_preview.png" width="128" alt="App icon" /></p>
 
+## Google Play
+
+Everything for Play Console is in [store/google_play/](store/google_play/):
+[listing, Data Safety and content rating answers](store/google_play/PLAY_STORE_LISTING.md),
+[privacy policy PDF](store/google_play/Arrow_Escape_Privacy_Policy.pdf), 512 px icon,
+1024 × 500 feature graphic, and captioned screenshots for phone, 7" and 10" tablets.
+
+Package name: `com.arrowpuzzle.arrowtricks.arrowgame`. Build with
+`flutter build appbundle --release` (needs the git-ignored `android/key.properties`
+and `android/keystore/upload-keystore.jks`).
+
 ## Build for iOS
 
 Requirements: macOS with Xcode 16 or later, Flutter 3.47+ (Dart 3.13), and an
@@ -145,9 +156,6 @@ assets/levels/                   1000 levels as JSON
 test/unit, test/widget, test/integration
 tool/                            generators and renderers
 ```
-
-The project also still contains an `android/` folder from the first build;
-it is not used for the iOS release.
 
 The engine, models and generators are plain Dart with no Flutter imports.
 The UI only calls the engine and plays animations.
