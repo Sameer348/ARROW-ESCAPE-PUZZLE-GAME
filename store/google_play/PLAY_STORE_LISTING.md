@@ -82,7 +82,7 @@ Upload the screenshots in number order. Their captions are printed on the images
 ### Category and contact
 - App category: **Game → Puzzle**
 - Tags (pick up to 5): Puzzle, Logic, Brain games, Offline, Casual
-- Email: your developer email (required)
+- Email: officiallsatyammishra@gmail.com
 - Website (optional): https://github.com/Sameer348/ARROW-ESCAPE-PUZZLE-GAME
 
 ---
